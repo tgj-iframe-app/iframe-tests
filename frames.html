@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cross-origin form</title>
+    <script src="config.js"></script>
+    <script src="log.js"></script>
+    <style>
+      body { margin: 10px; font: 14px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #172b4d; }
+      label.f { display: block; margin: 12px 0 4px; font-weight: 600; font-size: 12px; }
+      input[type=text], select { font: inherit; padding: 6px; width: 260px; }
+      button { font: inherit; padding: 6px 12px; margin: 12px 8px 0 0; cursor: pointer; }
+      .tall { height: 500px; border-left: 3px dashed #dfe1e6; padding-left: 10px; color: #5e6c84; margin-top: 16px; }
+    </style>
+  </head>
+  <body>
+    <h3 id="heading">Notification rules (cross origin)</h3>
+    <label class="f" for="rule-name">Rule name</label>
+    <input id="rule-name" type="text" placeholder="e.g. Notify on blockers" />
+    <label class="f" for="channel">Channel</label>
+    <select id="channel" onchange="testLog('channel: ' + this.value)">
+      <option>Email</option><option>Slack</option><option>Teams</option>
+    </select>
+    <label class="f"><input id="weekends" type="checkbox" /> Also on weekends</label>
+    <label class="f" for="volume">Volume</label>
+    <input id="volume" type="range" min="0" max="10" value="3" aria-label="Volume" onchange="testLog('volume: ' + this.value)" />
+    <div>
+      <button onclick="testLog('Save rule (' + (document.getElementById('rule-name').value || 'no name') + ')')">Save rule</button>
+      <button onclick="var ok = confirm('Delete this rule?'); testLog('confirm Delete rule → ' + (ok ? 'OK' : 'Cancel'))">Delete rule</button>
+      <button onclick="alert('Rule tested: 3 people would be notified.'); testLog('alert closed')">Test rule</button>
+    </div>
+    <div class="tall">
+      Scroll inside this frame…
+      <div style="height:420px"></div>
+      <button onclick="testLog('pressed: Advanced options (bottom of the frame)')">Advanced options</button>
+    </div>
+    <script>
+      if (location.search.indexOf('lower') >= 0) document.getElementById('heading').textContent = 'Escalation rules (cross origin, lower frame)';
+    </script>
+  </body>
+</html>

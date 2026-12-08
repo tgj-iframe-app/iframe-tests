@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Team notes</title>
+    <script src="config.js"></script>
+    <script src="log.js"></script>
+    <style>
+      body { margin: 8px; font: 14px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #172b4d; }
+      textarea { width: 100%; box-sizing: border-box; font: inherit; }
+      button { font: inherit; padding: 6px 12px; cursor: pointer; margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <h4>Team notes (app site, inside the app frame)</h4>
+    <textarea id="note" rows="5" aria-label="Note" placeholder="Write a note"></textarea>
+    <button onclick="testLog('notes: Post note (' + document.getElementById('note').value + ')')">Post note</button>
+  </body>
+</html>
